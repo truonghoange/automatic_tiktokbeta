@@ -1,0 +1,242 @@
+{
+  "project_id": "jp_大人の敬語クイズ",
+  "title": "大人の敬語クイズ",
+  "market": "JP",
+  "language": "ja",
+  "niche": "keigo_quiz",
+  "format_type": "trivia_quiz_data",
+  "target_duration_sec": 68.0,
+  "uses_realistic_ai_media": false,
+  "ai_disclosure_required": false,
+  "tts_provider": "offline_mock",
+  "tts_voice": "ja-JP-NanamiNeural",
+  "voice_speed": 1.0,
+  "bgm_path": null,
+  "bgm_volume": 0.12,
+  "caption": "大人の敬語クイズ #雑学 #豆知識 #解説 #学び",
+  "hashtags": [
+    "#雑学",
+    "#豆知識",
+    "#解説",
+    "#学び"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01_hook",
+      "section": "hook",
+      "narration": "大人の敬語クイズ、9割が誤解しています。3つ目が衝撃です。",
+      "on_screen_title": "大人の敬語クイズの意外な真実",
+      "on_screen_subtitle": "9割が見落とす3つのポイント",
+      "on_screen_bullets": [],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s02_setup",
+      "section": "setup",
+      "narration": "普段何気なく見ている大人の敬語クイズですが、データと歴史を並べると、私たちの直感とは逆の仕組みが働いていることが分かります。",
+      "on_screen_title": "なぜ誤解されやすいのか？",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "直感と実際のデータにズレがある",
+        "古い常識がそのまま広まっている",
+        "背景の仕組みを知ると見方が変わる"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#38BDF8",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s03_quiz",
+      "section": "countdown",
+      "narration": "ここで簡単なクイズです。次の3つのうち、実際に一番影響が大きい要素はどれでしょうか？3秒考えてみてください。",
+      "on_screen_title": "3秒クイズ",
+      "on_screen_subtitle": "一番影響が大きいのはどれ？",
+      "on_screen_bullets": [
+        "A: 初期コストと時間",
+        "B: 継続時の仕組みと効率",
+        "C: 一時的なトレンド効果"
+      ],
+      "visual_type": "quiz_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 3,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s04_point1",
+      "section": "body",
+      "narration": "1つ目のポイントは構造の違いです。表面的な数字だけを見ると小さく感じますが、積み重なることで1年後には大きな差になります。",
+      "on_screen_title": "ポイント①：構造の違い",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "短期では差が見えにくい",
+        "反復によって差が指数的に広がる",
+        "最初に設計したルールが結果を左右する"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#10B981",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s05_data",
+      "section": "body",
+      "narration": "2つ目はデータ比較です。こちらのグラフのように、工夫の有無だけで成果の維持率に2倍以上の開きが出ることが確認されています。",
+      "on_screen_title": "比較データ（イメージ）",
+      "on_screen_subtitle": "仕組み化あり vs なし",
+      "on_screen_bullets": [],
+      "visual_type": "data_bar_chart",
+      "asset_path": null,
+      "chart_items": [
+        {
+          "label": "仕組み化あり",
+          "value": 82.0,
+          "unit": "%",
+          "highlight": true
+        },
+        {
+          "label": "一部自動化",
+          "value": 54.0,
+          "unit": "%",
+          "highlight": false
+        },
+        {
+          "label": "手作業のみ",
+          "value": 31.0,
+          "unit": "%",
+          "highlight": false
+        }
+      ],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s06_point2",
+      "section": "body",
+      "narration": "特に日本市場では、情報の正確さと見やすさが重視されます。無理に誇張せず、根拠と結論を丁寧に整理する方が最後まで視聴されやすい傾向があります。",
+      "on_screen_title": "ポイント②：見やすさと信頼性",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "結論を先に示し、理由を順番に解説",
+        "文字は大きく・余白を確保して読みやすく",
+        "出典や根拠を明記して信頼を高める"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#8B5CF6",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s07_payoff",
+      "section": "payoff",
+      "narration": "そして一番意外な3つ目。先ほどのクイズの正解はBの「継続時の仕組み」です。才能や運よりも、毎日迷わず回せる設計こそが最大の差を生みます。",
+      "on_screen_title": "正解：B（継続時の仕組み）",
+      "on_screen_subtitle": "一番重要な3つ目の理由",
+      "on_screen_bullets": [
+        "一発の当たりより再現性を優先",
+        "チェックリストで品質のブレを防止"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s08_cta",
+      "section": "cta",
+      "narration": "今回の大人の敬語クイズのまとめ、あなたはいくつ知っていましたか？気になったテーマがあればコメントで教えてください。後で見返せるように保存もおすすめです。",
+      "on_screen_title": "あなたはいくつ知っていた？",
+      "on_screen_subtitle": "コメントで教えてください",
+      "on_screen_bullets": [],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    }
+  ],
+  "metadata": {
+    "generator": "template_v1"
+  }
+}

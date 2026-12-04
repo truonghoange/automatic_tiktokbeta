@@ -1,0 +1,242 @@
+{
+  "project_id": "kr_직장인_복리_저축_습관",
+  "title": "직장인 복리 저축 습관",
+  "market": "KR",
+  "language": "ko",
+  "niche": "personal_finance",
+  "format_type": "trivia_quiz_data",
+  "target_duration_sec": 68.0,
+  "uses_realistic_ai_media": false,
+  "ai_disclosure_required": false,
+  "tts_provider": "offline_mock",
+  "tts_voice": "ko-KR-SunHiNeural",
+  "voice_speed": 1.0,
+  "bgm_path": null,
+  "bgm_volume": 0.12,
+  "caption": "직장인 복리 저축 습관 #상식 #지식 #정보 #팩트체크",
+  "hashtags": [
+    "#상식",
+    "#지식",
+    "#정보",
+    "#팩트체크"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01_hook",
+      "section": "hook",
+      "narration": "직장인 복리 저축 습관, 대부분 착각합니다. 세 번째가 핵심입니다.",
+      "on_screen_title": "직장인 복리 저축 습관의 의외의 진실",
+      "on_screen_subtitle": "대부분 놓치는 핵심 3가지",
+      "on_screen_bullets": [],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s02_setup",
+      "section": "setup",
+      "narration": "평소 당연하게 여겼던 직장인 복리 저축 습관이지만 실제 데이터와 원리를 살펴보면 우리가 알고 있던 상식과 정반대의 결과가 나타납니다.",
+      "on_screen_title": "왜 착각하기 쉬울까?",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "직관과 실제 데이터의 차이",
+        "오래된 정보가 그대로 퍼진 경우",
+        "핵심 구조를 알면 판단이 달라짐"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#38BDF8",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s03_quiz",
+      "section": "countdown",
+      "narration": "잠깐 3초 퀴즈입니다. 다음 세 가지 중 실제 결과에 가장 큰 영향을 미치는 요소는 무엇일까요?",
+      "on_screen_title": "3초 퀴즈",
+      "on_screen_subtitle": "가장 큰 영향을 주는 요소는?",
+      "on_screen_bullets": [
+        "A: 초기 비용",
+        "B: 반복 가능한 구조",
+        "C: 일시적인 유행"
+      ],
+      "visual_type": "quiz_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 3,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s04_point1",
+      "section": "body",
+      "narration": "첫 번째는 구조의 차이입니다. 하루 이틀은 비슷해 보여도 한 달 이상 누적되면 결과의 격차가 크게 벌어집니다.",
+      "on_screen_title": "포인트 1: 구조의 차이",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "단기적으로는 차이가 작아 보임",
+        "누적될수록 격차가 빠르게 확대",
+        "초기 기준 설계가 핵심"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#10B981",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s05_data",
+      "section": "body",
+      "narration": "두 번째는 비교 데이터입니다. 화면의 그래프처럼 체계적인 방식을 적용한 쪽이 유지율에서 두 배 이상 앞서는 경향을 보입니다.",
+      "on_screen_title": "유지율 비교 (예시)",
+      "on_screen_subtitle": "체계적 방식 vs 단순 반복",
+      "on_screen_bullets": [],
+      "visual_type": "data_bar_chart",
+      "asset_path": null,
+      "chart_items": [
+        {
+          "label": "체계적 설계",
+          "value": 84.0,
+          "unit": "%",
+          "highlight": true
+        },
+        {
+          "label": "부분 적용",
+          "value": 52.0,
+          "unit": "%",
+          "highlight": false
+        },
+        {
+          "label": "단순 방식",
+          "value": 29.0,
+          "unit": "%",
+          "highlight": false
+        }
+      ],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s06_point2",
+      "section": "body",
+      "narration": "특히 짧은 영상에서는 첫 5초 안에 핵심 질문을 던지고, 군더더기 없이 근거를 보여주는 구성이 끝까지 시청되는 비율을 높입니다.",
+      "on_screen_title": "포인트 2: 5초 집중과 근거",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "첫 5초에 명확한 질문 제시",
+        "시각 자료와 숫자로 설득력 강화",
+        "끝까지 볼 이유를 단계별로 배치"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#8B5CF6",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s07_payoff",
+      "section": "payoff",
+      "narration": "가장 중요한 세 번째, 아까 퀴즈의 정답은 B '반복 가능한 구조'입니다. 운보다 재현 가능한 기준이 장기적인 차이를 만듭니다.",
+      "on_screen_title": "정답: B (반복 가능한 구조)",
+      "on_screen_subtitle": "세 번째 핵심 이유",
+      "on_screen_bullets": [
+        "재현 가능한 체크리스트 운영",
+        "데이터 기록 후 빠르게 개선"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s08_cta",
+      "section": "cta",
+      "narration": "오늘 정리한 직장인 복리 저축 습관 내용 중 몇 가지를 알고 계셨나요? 다음으로 궁금한 주제가 있다면 댓글로 남겨 주세요.",
+      "on_screen_title": "몇 가지나 알고 계셨나요?",
+      "on_screen_subtitle": "댓글로 다음 주제를 남겨 주세요",
+      "on_screen_bullets": [],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    }
+  ],
+  "metadata": {
+    "generator": "template_v1"
+  }
+}

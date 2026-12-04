@@ -1,0 +1,240 @@
+{
+  "project_id": "us_compound_interest_math",
+  "title": "Compound Interest Math",
+  "market": "US",
+  "language": "en",
+  "niche": "personal_finance",
+  "format_type": "trivia_quiz_data",
+  "target_duration_sec": 68.0,
+  "uses_realistic_ai_media": false,
+  "ai_disclosure_required": false,
+  "tts_provider": "offline_mock",
+  "tts_voice": "en-US-AndrewNeural",
+  "voice_speed": 1.0,
+  "bgm_path": null,
+  "bgm_volume": 0.12,
+  "caption": "Compound Interest Math #facts #explained #data #learnontiktok",
+  "hashtags": [
+    "#facts",
+    "#explained",
+    "#data",
+    "#learnontiktok"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01_hook",
+      "section": "hook",
+      "narration": "Most people completely misunderstand Compound Interest Math, and the third reason explains why the usual advice backfires.",
+      "on_screen_title": "The Truth About Compound Interest Math",
+      "on_screen_subtitle": "3 insights most people miss",
+      "on_screen_bullets": [],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s02_setup",
+      "section": "setup",
+      "narration": "When you look past viral headlines about Compound Interest Math and examine the actual numbers, a surprising pattern appears right away.",
+      "on_screen_title": "Why Common Advice Fails",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "Surface numbers hide retention mechanics",
+        "Outdated assumptions still circulate",
+        "Structure beats one-off luck"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#38BDF8",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s03_quiz",
+      "section": "countdown",
+      "narration": "Quick three-second test: which of these three factors has the largest impact on long-term results? Lock in your guess now.",
+      "on_screen_title": "3-Second Check",
+      "on_screen_subtitle": "Which factor matters most?",
+      "on_screen_bullets": [
+        "A: Upfront spend",
+        "B: Repeatable system",
+        "C: One viral spike"
+      ],
+      "visual_type": "quiz_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 3,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s04_point1",
+      "section": "body",
+      "narration": "First is compounding structure. Small differences in workflow look minor on day one, yet after thirty iterations they completely separate winners from dropouts.",
+      "on_screen_title": "Point 1: Compounding Structure",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "Tiny gains multiply across 30+ outputs",
+        "Clear templates prevent quality drift"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#10B981",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s05_data",
+      "section": "body",
+      "narration": "Second is measured retention. In structured comparisons like this chart, systematic workflows sustain more than double the consistency of ad-hoc attempts.",
+      "on_screen_title": "Consistency Comparison",
+      "on_screen_subtitle": "Illustrative benchmark",
+      "on_screen_bullets": [],
+      "visual_type": "data_bar_chart",
+      "asset_path": null,
+      "chart_items": [
+        {
+          "label": "Structured",
+          "value": 82.0,
+          "unit": "%",
+          "highlight": true
+        },
+        {
+          "label": "Hybrid",
+          "value": 55.0,
+          "unit": "%",
+          "highlight": false
+        },
+        {
+          "label": "Ad-Hoc",
+          "value": 30.0,
+          "unit": "%",
+          "highlight": false
+        }
+      ],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s06_point2",
+      "section": "body",
+      "narration": "Audience trust also compounds. Original commentary backed by verifiable data keeps viewers watching past the sixty-second mark and drives search discovery.",
+      "on_screen_title": "Point 2: Original Value & Search",
+      "on_screen_subtitle": "",
+      "on_screen_bullets": [
+        "Answer a real search question clearly",
+        "Visual changes every 6 to 8 seconds"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#8B5CF6",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s07_payoff",
+      "section": "payoff",
+      "narration": "And the answer to our quiz is B: a repeatable system. When every script passes a strict quality checklist before publishing, results become measurable.",
+      "on_screen_title": "Answer: B (Repeatable System)",
+      "on_screen_subtitle": "The decisive 3rd factor",
+      "on_screen_bullets": [
+        "Measure 5s retention & completion rate",
+        "Iterate only on proven formats"
+      ],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    },
+    {
+      "scene_id": "s08_cta",
+      "section": "cta",
+      "narration": "Did you pick the right answer about Compound Interest Math? Drop the next topic you want broken down in the comments and save this for reference.",
+      "on_screen_title": "Did You Guess Right?",
+      "on_screen_subtitle": "Comment the next topic to break down",
+      "on_screen_bullets": [],
+      "visual_type": "slide_card",
+      "asset_path": null,
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Self-authored script & programmatic visuals",
+        "source_url": null,
+        "attribution": null,
+        "notes": null
+      }
+    }
+  ],
+  "metadata": {
+    "generator": "template_v1"
+  }
+}
