@@ -197,6 +197,27 @@ def test_subtitles_srt_and_ass_formatting(tmp_path: Path) -> None:
     assert "Dialogue:" in ass.read_text(encoding="utf-8")
 
 
+def test_motion_renderer_subpixel_and_animated_chart() -> None:
+    from tiktok_auto.motion_renderer import (
+        MASTER_H,
+        MASTER_W,
+        _draw_dynamic_chrome,
+        _render_animated_chart_frame,
+        _sample_subpixel_camera,
+    )
+
+    project = build_template_project("テスト", market=MarketCode.JP, language=LanguageCode.JA)
+    chart_scene = [s for s in project.scenes if s.chart_items][0]
+    im_mid = _render_animated_chart_frame(chart_scene, 4, len(project.scenes), LanguageCode.JA, 0.5)
+    assert im_mid.size == (1080, 1920)
+
+    master = Image.new("RGB", (MASTER_W, MASTER_H), (20, 30, 50))
+    for mode in range(4):
+        out = _sample_subpixel_camera(master, progress=0.45, motion_index=mode)
+        assert out.size == (1080, 1920)
+    _draw_dynamic_chrome(out, global_progress=0.5, audio_level=0.7, accent_rgb=(255, 59, 92), frame_idx=12)
+
+
 def test_experiment_tracker_go_and_stop_verdicts(tmp_path: Path) -> None:
     ledger = tmp_path / "experiments.csv"
     for i in range(12):

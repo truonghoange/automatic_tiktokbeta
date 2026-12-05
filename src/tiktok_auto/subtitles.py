@@ -171,7 +171,7 @@ def write_ass(
             ),
             (
                 f"Style: Default,{font},{font_size},&H00FFFFFF,&H0000D7FF,"
-                "&H00121212,&H90000000,-1,0,0,0,100,100,0,0,1,5,2,2,90,150,400,1"
+                "&H00121212,&H90000000,-1,0,0,0,100,100,0,0,1,5,2,2,90,150,350,1"
             ),
             "",
             "[Events]",
@@ -184,7 +184,7 @@ def write_ass(
         escaped = cue.text.replace("\\", r"\\").replace("{", r"\{").replace("}", r"\}")
         events.append(
             f"Dialogue: 0,{format_ass_time(cue.start_sec)},{format_ass_time(cue.end_sec)},"
-            f"Default,,0,0,0,,{escaped}"
+            f"Default,,0,0,0,,{{\\fad(90,70)}}{escaped}"
         )
 
     output_path.write_text(header + "\n" + "\n".join(events) + "\n", encoding="utf-8")

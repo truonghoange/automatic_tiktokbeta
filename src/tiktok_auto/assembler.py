@@ -273,8 +273,20 @@ def build_project(
 
     rendered = False
     if render_mp4 and ffmpeg_bin:
-        for cmd in [*scene_commands, concat_cmd, burn_cmd]:
-            subprocess.run(cmd, check=True)
+        if enable_ken_burns:
+            from tiktok_auto.motion_renderer import render_smooth_video_mp4
+
+            render_smooth_video_mp4(
+                ffmpeg_bin=ffmpeg_bin,
+                scenes=project.scenes,
+                scene_manifest=scene_manifest,
+                language=project.language,
+                ass_path=ass_path,
+                output_mp4=final_mp4,
+            )
+        else:
+            for cmd in [*scene_commands, concat_cmd, burn_cmd]:
+                subprocess.run(cmd, check=True)
         rendered = final_mp4.exists()
 
     return BuildArtifacts(
