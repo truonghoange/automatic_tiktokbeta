@@ -209,7 +209,7 @@ def _render_data_chart(
             fontproperties=font_prop,
         )
 
-    plt.subplots_adjust(left=0.32, right=0.88, top=0.75, bottom=0.25)
+    plt.subplots_adjust(left=0.32, right=0.88, top=0.77, bottom=0.31)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output_path, dpi=100, facecolor=bg_hex)
     plt.close(fig)

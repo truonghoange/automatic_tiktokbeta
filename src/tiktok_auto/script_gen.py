@@ -419,6 +419,57 @@ def build_template_project(
     )
 
 
+def _to_strict_json_schema(schema: dict) -> dict:
+    """Normalize a Pydantic JSON schema to satisfy OpenAI/Codex strict structured outputs."""
+    import copy
+
+    strict = copy.deepcopy(schema)
+
+    def _walk(node: object) -> None:
+        if isinstance(node, list):
+            for item in node:
+                _walk(item)
+            return
+        if not isinstance(node, dict):
+            return
+
+        # OpenAI strict mode forbids keywords alongside $ref
+        if "$ref" in node:
+            ref_val = node["$ref"]
+            node.clear()
+            node["$ref"] = ref_val
+            return
+
+        if node.get("type") == "object" or "properties" in node:
+            props = node.get("properties")
+            if isinstance(props, dict):
+                # Drop open-ended dict fields (e.g. metadata) not allowed under strict mode
+                for key in list(props.keys()):
+                    prop_val = props[key]
+                    if (
+                        isinstance(prop_val, dict)
+                        and prop_val.get("type") == "object"
+                        and "properties" not in prop_val
+                    ):
+                        del props[key]
+                node["required"] = list(props.keys())
+                for prop_val in props.values():
+                    _walk(prop_val)
+            node["additionalProperties"] = False
+
+        for key in ("items", "anyOf", "oneOf", "allOf", "$defs"):
+            if key in node:
+                val = node[key]
+                if isinstance(val, dict) and key == "$defs":
+                    for def_val in val.values():
+                        _walk(def_val)
+                else:
+                    _walk(val)
+
+    _walk(strict)
+    return strict
+
+
 def generate_via_codex_cli(
     topic: str,
     market: MarketCode,
@@ -432,15 +483,16 @@ def generate_via_codex_cli(
     if not codex_bin:
         raise RuntimeError("Codex CLI (`codex`) not found on PATH.")
 
-    schema = VideoProjectSpec.model_json_schema()
+    schema = _to_strict_json_schema(VideoProjectSpec.model_json_schema())
     prompt = (
         f"Create an original, high-retention >65-second TikTok Creator Rewards VideoProjectSpec JSON "
         f"for market={market.value}, language={language.value}, niche={niche}, topic='{topic}'.\n"
         "Requirements:\n"
-        "- 8 to 10 scenes, total spoken duration 65 to 78 seconds (strictly >62s).\n"
-        "- First scene must be section='hook' (3-6 seconds) maximizing 5-second retention.\n"
+        "- 8 to 10 scenes, total spoken duration 65 to 78 seconds (strictly >62s, aim >=65s).\n"
+        "- First scene must be section='hook' (3-6 seconds, concise) maximizing 5-second retention.\n"
         "- Mix visual_type across slide_card, quiz_card, and data_bar_chart.\n"
         "- Every scene must have license.license_type='original' (no re-uploaded or copyrighted sources).\n"
+        "- Use tts_provider='voicevox' for JP (include 'VOICEVOX:ずんだもん' in caption), 'supertonic' for KR, or 'kokoro' for EN.\n"
         "- Use natural native phrasing (proper polite tone for Japanese/Korean).\n"
         "- Output ONLY valid JSON conforming strictly to the provided JSON Schema."
     )
@@ -465,11 +517,22 @@ def generate_via_codex_cli(
         ]
         if model:
             cmd.extend(["-m", model])
-        cmd.append(prompt)
+        else:
+            cmd.append("--ignore-user-config")
+        cmd.append("-")
 
-        subprocess.run(cmd, check=True, timeout=timeout)
+        subprocess.run(
+            cmd,
+            input=prompt,
+            text=True,
+            encoding="utf-8",
+            check=True,
+            timeout=timeout,
+        )
         raw_json = out_path.read_text(encoding="utf-8").strip()
-        return VideoProjectSpec.model_validate_json(raw_json)
+        spec = VideoProjectSpec.model_validate_json(raw_json)
+        spec.metadata["generator"] = "codex_cli"
+        return spec
 
 
 def generate_via_openai_sdk(

@@ -69,8 +69,8 @@ $env:PYTHONPATH="src"
 # Chế độ template miễn phí offline (Nhật Bản)
 python -m tiktok_auto init-script --topic "コンビニATMの配置の秘密" --market JP --provider template --out examples/jp_demo.json
 
-# Hoặc gọi trực tiếp OpenAI Codex CLI (ChatGPT Plus / Codex) có sẵn trên máy
-python -m tiktok_auto init-script --topic "大人の敬語クイズ" --market JP --provider codex --out examples/jp_codex.json
+# Hoặc gọi trực tiếp OpenAI Codex CLI (ChatGPT Plus / Codex) có sẵn trên máy (đã kiểm chứng end-to-end)
+python -m tiktok_auto init-script --topic "コンビニATMの配置の秘密" --market JP --niche trivia_data --provider codex --out examples/jp_codex.json
 ```
 
 ### 2. Tiền kiểm chuẩn Creator Rewards (>60s, bản quyền nguồn, nhãn AI, giấy phép TTS)

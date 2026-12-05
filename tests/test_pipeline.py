@@ -24,7 +24,7 @@ from tiktok_auto.models import (
     VideoProjectSpec,
 )
 from tiktok_auto.policy_checker import validate_project
-from tiktok_auto.script_gen import build_template_project
+from tiktok_auto.script_gen import _to_strict_json_schema, build_template_project
 from tiktok_auto.subtitles import build_cues_from_scenes, write_ass, write_srt
 from tiktok_auto.tracker import append_experiment, load_experiments, render_markdown_report, summarize_batch
 from tiktok_auto.tts import synthesize_kokoro, voicevox_required_credit
@@ -126,6 +126,17 @@ def test_policy_checker_warns_voicevox_without_credit() -> None:
     project.caption = f"雑学解説 {voicevox_required_credit(3)}"
     report2 = validate_project(project)
     assert "VOICEVOX_MISSING_CREDIT" not in {item.code for item in report2.warnings}
+
+
+def test_codex_strict_json_schema_has_no_open_objects() -> None:
+    strict = _to_strict_json_schema(VideoProjectSpec.model_json_schema())
+    assert strict["additionalProperties"] is False
+    assert "metadata" not in strict["properties"]
+    assert set(strict["required"]) == set(strict["properties"].keys())
+    for definition in strict.get("$defs", {}).values():
+        if definition.get("type") == "object":
+            assert definition["additionalProperties"] is False
+            assert set(definition["required"]) == set(definition["properties"].keys())
 
 
 def test_kokoro_rejects_korean_clearly(tmp_path: Path) -> None:
