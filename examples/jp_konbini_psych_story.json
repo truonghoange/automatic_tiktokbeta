@@ -1,0 +1,225 @@
+{
+  "project_id": "jp_konbini_psych_story",
+  "title": "コンビニで予定外の物を買ってしまう3つの心理ワナ",
+  "market": "JP",
+  "language": "ja",
+  "niche": "everyday_psychology_trivia",
+  "format_type": "character_story_explainer",
+  "target_duration_sec": 76.0,
+  "uses_realistic_ai_media": false,
+  "ai_disclosure_required": false,
+  "tts_provider": "supertonic",
+  "tts_voice": "F1",
+  "voice_speed": 1.04,
+  "bgm_path": null,
+  "bgm_volume": 0.12,
+  "caption": "水だけ買うつもりが千円使ってしまう理由、実は店の設計に秘密があります。#コンビニ #雑学 #心理学 #節約 #豆知識",
+  "hashtags": [
+    "#コンビニ",
+    "#雑学",
+    "#心理学",
+    "#節約",
+    "#豆知識"
+  ],
+  "scenes": [
+    {
+      "scene_id": "s01_hook",
+      "section": "hook",
+      "narration": "水だけ買うつもりだったのに、気づいたら千円使っていた経験ありませんか？実は、それ偶然じゃないんです。",
+      "on_screen_title": "水だけ買うつもりが千円！？",
+      "on_screen_subtitle": "コンビニの3つの心理ワナ",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s01_hook.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration, no brand logos."
+      }
+    },
+    {
+      "scene_id": "s02_entrance",
+      "section": "setup",
+      "narration": "日本のコンビニは、一歩入った瞬間から私たちが気持ちよくお金を使うように、細かな心理学が組み込まれています。今から3つのワナを紹介します。",
+      "on_screen_title": "入った瞬間から始まっている",
+      "on_screen_subtitle": "行動心理学で計算された店内設計",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s02_entrance.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#38BDF8",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration."
+      }
+    },
+    {
+      "scene_id": "s03_back_wall",
+      "section": "body",
+      "narration": "1つ目は「一番奥のドリンク棚」です。水やお茶など、誰もが買う定番商品ほど店のいちばん奥に置かれます。そこへ歩く途中で、新商品のお菓子が目に入る仕組みです。",
+      "on_screen_title": "ワナ①：定番は一番奥",
+      "on_screen_subtitle": "歩くだけで新商品が視界に入る",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s03_back_wall.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#F59E0B",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration."
+      }
+    },
+    {
+      "scene_id": "s04_eye_level",
+      "section": "body",
+      "narration": "2つ目は「ゴールデンライン」と呼ばれる高さです。床からおよそ130センチ、ちょうど目線と同じ位置に、利益率が高い新作スイーツやお弁当が並んでいます。",
+      "on_screen_title": "ワナ②：目線の高さ130cm",
+      "on_screen_subtitle": "棚の高さごとの注目イメージ",
+      "on_screen_bullets": [],
+      "visual_type": "data_bar_chart",
+      "asset_path": null,
+      "chart_items": [
+        {
+          "label": "目線 130cm",
+          "value": 58,
+          "unit": "%",
+          "highlight": true
+        },
+        {
+          "label": "上段 160cm+",
+          "value": 22,
+          "unit": "%",
+          "highlight": false
+        },
+        {
+          "label": "下段 80cm以下",
+          "value": 20,
+          "unit": "%",
+          "highlight": false
+        }
+      ],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original retail eye-level diagram",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Illustrative visual diagram of shelf attention zones."
+      }
+    },
+    {
+      "scene_id": "s05_counter",
+      "section": "body",
+      "narration": "さらに会計を待つレジ横。香ばしい匂いと暖かい光で照らされたホットスナックは、脳が判断を緩めた最後の数秒を狙っています。",
+      "on_screen_title": "ワナ③：レジ横の誘惑",
+      "on_screen_subtitle": "判断力が緩む最後の数秒を狙う",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s05_counter.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration."
+      }
+    },
+    {
+      "scene_id": "s06_lighting",
+      "section": "body",
+      "narration": "実は照明も計算されています。コンビニの店内は普通のスーパーより明るく設計され、商品を新鮮に見せると同時に、気分を上げて購買意欲を高める効果があります。",
+      "on_screen_title": "実は「明るさ」も計算済み",
+      "on_screen_subtitle": "気分を上げて衝動買いを後押し",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s06_lighting.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#8B5CF6",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration."
+      }
+    },
+    {
+      "scene_id": "s07_payoff",
+      "section": "payoff",
+      "narration": "では一番効く対策です。店に入る前に「買う物を1つだけ決める」、そしてカゴを持たないこと。これだけで予定外の出費は驚くほど減ります。",
+      "on_screen_title": "一番効く節約ルール",
+      "on_screen_subtitle": "買う物を1つ決めて「カゴを持たない」",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s07_payoff.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#10B981",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration."
+      }
+    },
+    {
+      "scene_id": "s08_outro",
+      "section": "cta",
+      "narration": "あなたはコンビニで、つい買ってしまう定番商品はありますか？よかったらコメントで教えてください。次回も面白い日常の雑学をお届けします。",
+      "on_screen_title": "つい買ってしまう商品は？",
+      "on_screen_subtitle": "コメントで教えてください！",
+      "on_screen_bullets": [],
+      "visual_type": "image_ken_burns",
+      "asset_path": "assets/jp_konbini_psych/s08_outro_v2.png",
+      "chart_items": [],
+      "countdown_seconds": 0,
+      "duration_hint_sec": null,
+      "accent_color": "#FF3B5C",
+      "background_color": "#0F172A",
+      "license": {
+        "license_type": "original",
+        "source_name": "Original 2D character illustration (Yuki)",
+        "source_url": null,
+        "attribution": null,
+        "notes": "Original 2D character illustration."
+      }
+    }
+  ],
+  "metadata": {
+    "character": "Yuki",
+    "bilingual_review": "examples/jp_konbini_psych_story_VI.md"
+  }
+}

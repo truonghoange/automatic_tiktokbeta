@@ -21,6 +21,7 @@ credentials.json
 
 # Generated media & runtime outputs
 output/
+assets/
 tmp/
 cache/
 *.mp4

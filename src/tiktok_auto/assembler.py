@@ -66,14 +66,19 @@ def build_ffmpeg_scene_command(
     output_clip: Path,
     fps: int = 30,
     enable_ken_burns: bool = True,
+    motion_index: int = 0,
 ) -> list[str]:
     """Build deterministic FFmpeg command to render one 1080x1920 vertical scene clip."""
     frames = max(int(round(duration_sec * fps)), fps)
     if enable_ken_burns:
-        # Pre-upscale (4x) so zoompan integer crop rounding stays sub-pixel / jitter-free
+        # Smooth alternating zoom-in / zoom-out with 2x pre-upscale for fast CPU rendering
+        if motion_index % 2 == 0:
+            zoom_expr = f"1+0.08*on/{frames}"
+        else:
+            zoom_expr = f"1.08-0.08*on/{frames}"
         vf = (
-            f"scale=4320:7680:flags=lanczos,"
-            f"zoompan=z='min(zoom+0.0005,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            f"scale=2160:3840:flags=bilinear,"
+            f"zoompan=z='{zoom_expr}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
             f"d={frames}:s=1080x1920:fps={fps},format=yuv420p"
         )
     else:
@@ -198,6 +203,7 @@ def build_project(
             duration_sec=float(item["duration_sec"]),
             output_clip=Path(str(item["clip_path"])),
             enable_ken_burns=enable_ken_burns,
+            motion_index=int(item["index"]),
         )
         for item in scene_manifest
     ]

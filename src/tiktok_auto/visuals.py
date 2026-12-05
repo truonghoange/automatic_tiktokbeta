@@ -216,6 +216,48 @@ def _render_data_chart(
     return output_path
 
 
+def _apply_cinematic_scrims(img: Image.Image) -> Image.Image:
+    """Apply smooth top & bottom gradient scrims while keeping the center artwork vibrant."""
+    rgba = img.convert("RGBA")
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # Top gradient scrim (0 -> 440px) for progress bar & headline legibility
+    top_h = 440
+    for y in range(0, top_h, 4):
+        alpha = int(195 * (1.0 - y / top_h) ** 1.25)
+        draw.rectangle([0, y, WIDTH, y + 4], fill=(8, 12, 24, alpha))
+
+    # Bottom gradient scrim (1360 -> 1920px) for ASS subtitle legibility
+    bot_start = 1360
+    bot_h = HEIGHT - bot_start
+    for y in range(bot_start, HEIGHT, 4):
+        ratio = (y - bot_start) / bot_h
+        alpha = int(215 * (ratio ** 1.15))
+        draw.rectangle([0, y, WIDTH, y + 4], fill=(8, 12, 24, alpha))
+
+    return Image.alpha_composite(rgba, overlay).convert("RGB")
+
+
+def _draw_outlined_text(
+    draw: ImageDraw.ImageDraw,
+    pos: tuple[int, int],
+    text: str,
+    font: object,
+    fill: tuple[int, int, int] = (255, 255, 255),
+    outline: tuple[int, int, int] = (10, 14, 26),
+    stroke_width: int = 4,
+) -> None:
+    draw.text(
+        pos,
+        text,
+        font=font,
+        fill=fill,
+        stroke_width=stroke_width,
+        stroke_fill=outline,
+    )
+
+
 def render_scene_frame(
     scene: SceneSpec,
     language: LanguageCode,
@@ -232,7 +274,7 @@ def render_scene_frame(
     base_rgb = _hex_to_rgb(scene.background_color, (15, 23, 42))
     accent_rgb = _hex_to_rgb(scene.accent_color, (255, 59, 92))
 
-    # Optional legal local image background with dark scrim for legibility
+    # Full-bleed character/scene artwork mode: keep middle artwork vibrant & clean
     if (
         scene.visual_type == VisualType.IMAGE_KEN_BURNS
         and scene.asset_path
@@ -240,10 +282,52 @@ def render_scene_frame(
     ):
         raw = Image.open(scene.asset_path).convert("RGB")
         img = ImageOps.fit(raw, (WIDTH, HEIGHT), method=Image.Resampling.LANCZOS)
-        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (10, 15, 28, 150))
-        img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
-    else:
-        img = _draw_background_gradient(base_rgb, accent_rgb)
+        img = _apply_cinematic_scrims(img)
+        draw = ImageDraw.Draw(img)
+        _draw_header_and_progress(draw, scene, scene_index, total_scenes, language, accent_rgb)
+
+        title_font = load_pil_font(language, size=62)
+        subtitle_font = load_pil_font(language, size=38)
+        meta_font = load_pil_font(language, size=24)
+
+        content_x = 64
+        max_text_w = WIDTH - 64 - 140
+        cursor_y = 248
+
+        title_text = scene.on_screen_title
+        if title_text:
+            for line in _wrap_text(draw, title_text, title_font, max_text_w, language)[:2]:
+                _draw_outlined_text(draw, (content_x, cursor_y), line, title_font, stroke_width=5)
+                cursor_y += 76
+
+        if scene.on_screen_subtitle:
+            cursor_y += 6
+            for line in _wrap_text(draw, scene.on_screen_subtitle, subtitle_font, max_text_w, language)[:2]:
+                _draw_outlined_text(
+                    draw,
+                    (content_x, cursor_y),
+                    line,
+                    subtitle_font,
+                    fill=(254, 240, 138),
+                    stroke_width=4,
+                )
+                cursor_y += 48
+
+        if scene.license.attribution:
+            credit = f"Credit: {scene.license.attribution}"
+            _draw_outlined_text(
+                draw,
+                (content_x, HEIGHT - 220),
+                credit,
+                meta_font,
+                fill=(203, 213, 225),
+                stroke_width=2,
+            )
+
+        img.save(output_path, format="PNG")
+        return output_path
+
+    img = _draw_background_gradient(base_rgb, accent_rgb)
 
     draw = ImageDraw.Draw(img)
     _draw_header_and_progress(draw, scene, scene_index, total_scenes, language, accent_rgb)
