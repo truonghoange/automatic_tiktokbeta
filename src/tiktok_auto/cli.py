@@ -46,9 +46,17 @@ def doctor() -> None:
     """Check local dependencies: Python, FFmpeg, Codex CLI, VOICEVOX, fonts, and API keys."""
     ffmpeg_bin = find_ffmpeg()
     codex_bin = shutil.which("codex")
+    try:
+        import supertonic  # noqa: F401
+
+        supertonic_installed = True
+    except ImportError:
+        supertonic_installed = False
+
     checks = {
         "python": sys.version.split()[0],
         "ffmpeg": ffmpeg_bin or "NOT FOUND (install via: winget install Gyan.FFmpeg.Essentials OR pip install imageio-ffmpeg)",
+        "supertonic_tts_installed": supertonic_installed,
         "codex_cli": codex_bin or "NOT FOUND",
         "font_ja": str(resolve_font_path(LanguageCode.JA) or "FALLBACK"),
         "font_ko": str(resolve_font_path(LanguageCode.KO) or "FALLBACK"),

@@ -57,6 +57,10 @@ def voicevox_required_credit(speaker_id: int) -> str:
     return VOICEVOX_SPEAKER_CREDITS.get(speaker_id, f"VOICEVOX (speaker_id={speaker_id})")
 
 
+_SUPERTONIC_CACHE: object | None = None
+SUPERTONIC_VALID_VOICES: set[str] = {"M1", "M2", "M3", "M4", "M5", "F1", "F2", "F3", "F4", "F5"}
+
+
 def synthesize_supertonic(
     text: str,
     output_path: Path,
@@ -65,17 +69,24 @@ def synthesize_supertonic(
     speed: float = 1.0,
 ) -> Path:
     """Synthesize local commercial-friendly speech via Supertonic ONNX (supports ko/en/ja)."""
+    global _SUPERTONIC_CACHE
     try:
-        import soundfile as sf
         from supertonic import TTS
     except ImportError as exc:
         raise RuntimeError(
-            "supertonic or soundfile is not installed. Run: pip install supertonic soundfile"
+            "supertonic is not installed. Run: pip install supertonic soundfile"
         ) from exc
 
+    if _SUPERTONIC_CACHE is None:
+        _SUPERTONIC_CACHE = TTS(auto_download=True)
+    tts = _SUPERTONIC_CACHE
+
+    chosen_voice = voice_name if voice_name in SUPERTONIC_VALID_VOICES else DEFAULT_VOICES.get(
+        language, {}
+    ).get("supertonic", "F1")
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    tts = TTS(auto_download=True)
-    style = tts.get_voice_style(voice_name=voice_name)
+    style = tts.get_voice_style(voice_name=chosen_voice)
     wav, _ = tts.synthesize(
         text=text,
         voice_style=style,
@@ -83,7 +94,12 @@ def synthesize_supertonic(
         speed=speed,
         lang=language.value,
     )
-    sf.write(str(output_path), wav, 24000)
+    import numpy as np
+
+    peak = float(np.max(np.abs(wav))) if wav.size else 0.0
+    if peak > 1e-4:
+        wav = wav * (0.85 / peak)
+    tts.save_audio(wav, str(output_path))
     return output_path
 
 
