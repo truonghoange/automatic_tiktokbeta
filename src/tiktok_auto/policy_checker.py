@@ -112,26 +112,37 @@ def validate_project(project: VideoProjectSpec) -> ComplianceReport:
 
     total_est = round(sum(scene_durations.values()), 2)
 
-    # 1. Strict >60s Creator Rewards rule (require >=62s buffer)
-    if total_est < 60.5:
+    # 1. Keep a buffer between the estimated duration and the final >60s runtime.
+    if total_est <= 60.0:
         items.append(
             CheckItem(
                 code="DURATION_UNDER_60S",
                 severity="error",
                 message=(
-                    f"Estimated duration is {total_est:.1f}s, below TikTok Creator Rewards "
-                    "minimum (>60s). Add depth/scenes so final audio exceeds 62s."
+                    f"Estimated duration is {total_est:.2f}s. Add narration or scenes "
+                    "to reach the project's 62s minimum estimate."
                 ),
             )
         )
-    elif total_est < 63.0:
+    elif total_est < 62.0:
+        items.append(
+            CheckItem(
+                code="DURATION_BELOW_ESTIMATE_MINIMUM",
+                severity="error",
+                message=(
+                    f"Estimated duration is {total_est:.2f}s, below the project's 62s "
+                    "minimum estimate. Add narration or scenes to allow for faster TTS."
+                ),
+            )
+        )
+    elif total_est < 65.0:
         items.append(
             CheckItem(
                 code="DURATION_TIGHT_MARGIN",
                 severity="warning",
                 message=(
-                    f"Estimated duration is {total_est:.1f}s. Recommended >=63s so faster "
-                    "TTS delivery never drops final runtime below 60.0s."
+                    f"Estimated duration is {total_est:.2f}s. Aim for at least 65s "
+                    "to allow for a faster TTS delivery."
                 ),
             )
         )

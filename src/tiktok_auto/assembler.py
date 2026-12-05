@@ -47,11 +47,15 @@ def find_ffmpeg() -> str | None:
 
 
 def _escape_ffmpeg_filter_path(path: Path) -> str:
-    """Escape Windows/POSIX path for FFmpeg libass filter argument."""
-    posix = path.resolve().as_posix()
-    # Escape drive colon C:/... -> C\:/... and single quotes
-    posix = posix.replace(":", r"\:").replace("'", r"\'")
-    return posix
+    """Escape a filename for both the filter option and the filtergraph parser."""
+    filename = path.resolve().as_posix()
+    option_value = "".join(f"\\{char}" if char in "\\':" else char for char in filename)
+    return "".join(f"\\{char}" if char in "\\'[],;" else char for char in option_value)
+
+
+def _powershell_literal(argument: str) -> str:
+    escaped = "".join(char * 2 if char in "'‘’‚‛" else char for char in argument)
+    return f"'{escaped}'"
 
 
 def build_ffmpeg_scene_command(
@@ -177,7 +181,10 @@ def build_project(
     ffmpeg_bin = find_ffmpeg()
     ffmpeg_cmd_name = ffmpeg_bin or "ffmpeg"
     concat_file = project_dir / "concat_list.txt"
-    concat_lines = [f"file '{Path(item['clip_path']).as_posix()}'" for item in scene_manifest]
+    concat_lines = []
+    for item in scene_manifest:
+        clip_path = Path(str(item["clip_path"])).as_posix().replace("'", r"'\''")
+        concat_lines.append(f"file '{clip_path}'")
     concat_file.write_text("\n".join(concat_lines) + "\n", encoding="utf-8")
 
     merged_no_sub = project_dir / f"{project.project_id}_raw.mp4"
@@ -216,7 +223,7 @@ def build_project(
         "-i",
         str(merged_no_sub.resolve()),
         "-vf",
-        f"ass='{ass_filter_arg}'",
+        f"ass=filename={ass_filter_arg}",
         "-c:v",
         "libx264",
         "-preset",
@@ -249,13 +256,14 @@ def build_project(
 
     ps_lines = [
         "$ErrorActionPreference = 'Stop'",
-        f"# Auto-generated FFmpeg build script for {project.project_id}",
+        "# Auto-generated FFmpeg build script.",
     ]
     for cmd in [*scene_commands, concat_cmd, burn_cmd]:
-        quoted = " ".join(f'"{part}"' if (" " in part or "'" in part) else part for part in cmd)
+        quoted = " ".join(_powershell_literal(part) for part in cmd)
         ps_lines.append(f"& {quoted}")
+        ps_lines.append("if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }")
     ps_script_path = project_dir / "render.ps1"
-    ps_script_path.write_text("\n".join(ps_lines) + "\n", encoding="utf-8")
+    ps_script_path.write_text("\n".join(ps_lines) + "\n", encoding="utf-8-sig")
 
     rendered = False
     if render_mp4 and ffmpeg_bin:

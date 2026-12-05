@@ -44,8 +44,42 @@ def test_template_projects_pass_compliance_over_60s(
     project = build_template_project(topic=topic, market=market, language=lang)
     report = validate_project(project)
     assert report.passed, f"Unexpected errors: {report.errors}"
-    assert report.estimated_duration_sec > 60.5
+    assert report.estimated_duration_sec >= 62.0
     assert len(project.scenes) >= 8
+
+
+@pytest.mark.parametrize(
+    ("seconds", "passed", "duration_code"),
+    [
+        (60.0, False, "DURATION_UNDER_60S"),
+        (61.99, False, "DURATION_BELOW_ESTIMATE_MINIMUM"),
+        (62.0, True, "DURATION_TIGHT_MARGIN"),
+        (64.99, True, "DURATION_TIGHT_MARGIN"),
+        (65.0, True, None),
+    ],
+)
+def test_policy_checker_enforces_estimate_buffer(
+    seconds: float, passed: bool, duration_code: str | None
+) -> None:
+    project = VideoProjectSpec(
+        project_id="duration_demo",
+        title="Duration demo",
+        niche="quiz",
+        tts_provider="offline_mock",
+        scenes=[
+            SceneSpec(
+                scene_id="s1",
+                section=SceneSection.HOOK,
+                narration="Test narration.",
+                duration_hint_sec=seconds,
+            )
+        ],
+    )
+    report = validate_project(project)
+    assert report.passed == passed
+    assert [item.code for item in report.items if item.code.startswith("DURATION_")] == (
+        [duration_code] if duration_code else []
+    )
 
 
 def test_policy_checker_blocks_under_60s_and_risky_sources() -> None:
